@@ -1,0 +1,19 @@
+{
+  "name": "context-keeper",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Keeps large tool output out of the agent's context window. Indexes it locally, returns a searchable pointer.",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": ["src", "README.md"],
+  "scripts": {
+    "test": "node --test test/",
+    "bench": "node bench/run.mjs"
+  },
+  "keywords": ["opencode", "opencode-plugin", "context", "agent", "sqlite", "fts5"],
+  "peerDependencies": {
+    "@opencode/plugin": "*"
+  }
+}
