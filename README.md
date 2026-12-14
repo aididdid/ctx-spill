@@ -1,8 +1,14 @@
-# context-keeper
+# ctx-spill
 
 Keeps large tool output out of a coding agent's context window. The full output
 is indexed on your machine; the agent gets a head, the interesting middle, a tail
 and a pointer, then searches for the rest.
+
+The name is the idea: when a host truncates a result it usually *spills* the
+complete output to a file and leaves a pointer in the text. Most truncation tools
+only ever see the truncated copy — which is the same information the model
+already has. This one follows the pointer and indexes the whole thing, so search
+covers the output, not the summary of it.
 
 Built for [OpenCode](https://opencode.ai) as a V2 plugin. No dependencies, no
 telemetry, no network.
@@ -27,7 +33,7 @@ tool runs → result arrives → over threshold?
 The agent then calls `ctx_search` to pull back only the part it needs:
 
 ```
-… [context-keeper] 3,812 line(s) / 168.4 KB omitted from 171.2 KB (4,001 lines).
+… [ctx-spill] 3,812 line(s) / 168.4 KB omitted from 171.2 KB (4,001 lines).
 … 2 relevant line(s) rescued from the omitted middle:
 ERROR: build failed — permission denied for /opt/app/dist
 npm ERR! code EACCES
@@ -65,18 +71,18 @@ All of it is configurable per tool.
 Local, for one project:
 
 ```bash
-git clone <this repo> ~/context-keeper
+git clone <this repo> ~/ctx-spill
 ```
 
 Then in the project's `opencode.json`:
 
 ```jsonc
 {
-  "plugins": ["~/context-keeper"]
+  "plugins": ["~/ctx-spill"]
 }
 ```
 
-Or drop it into `.opencode/plugins/context-keeper/` and it loads automatically.
+Or drop it into `.opencode/plugins/ctx-spill/` and it loads automatically.
 
 Restart OpenCode. Verify with `ctx_stats`:
 
@@ -100,7 +106,7 @@ ctx_stats()
 {
   "plugins": [
     {
-      "package": "~/context-keeper",
+      "package": "~/ctx-spill",
       "options": {
         "threshold": 8192,
         "tools": {
@@ -108,7 +114,7 @@ ctx_stats()
           "read": { "threshold": 32768 }
         },
         "ignore": ["webfetch"],
-        "directory": "~/.context-keeper",
+        "directory": "~/.ctx-spill",
         "debug": true
       }
     }
@@ -123,7 +129,7 @@ ctx_stats()
 | `head` / `tail` | `4096` / `2048` | Bytes kept from each end |
 | `tools` | — | Per-tool overrides |
 | `ignore` | `[]` | Tool names to leave alone |
-| `directory` | `~/.context-keeper` | Where the index lives |
+| `directory` | `~/.ctx-spill` | Where the index lives |
 | `chunkSize` | `4096` | Max bytes per indexed chunk |
 | `searchLimit` | `5` | Default results from `ctx_search` |
 | `debug` | `false` | Log decisions to stderr |
@@ -135,7 +141,7 @@ ctx_stats()
 One directory per project, keyed by a hash of the project path:
 
 ```
-~/.context-keeper/<hash>/
+~/.ctx-spill/<hash>/
   sources.jsonl     one line per indexed result (tool, bytes, lines, preview)
   chunks.jsonl      the searchable text, one chunk per line
   index.db          SQLite FTS5, when the runtime provides it

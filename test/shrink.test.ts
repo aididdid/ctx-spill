@@ -28,7 +28,7 @@ test("shrink: keeps head and tail, drops the middle", () => {
 
   assert.ok(out.text.startsWith("    0  compiling module 0"), "head missing");
   assert.ok(out.text.trimEnd().endsWith("ok"), "tail missing");
-  assert.ok(out.text.includes("[context-keeper]"), "notice missing");
+  assert.ok(out.text.includes("[ctx-spill]"), "notice missing");
   assert.ok(out.text.includes("abc12345"), "pointer missing");
   assert.ok(out.text.includes("ctx_search"), "retrieval hint missing");
 });

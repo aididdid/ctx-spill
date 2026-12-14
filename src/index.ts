@@ -1,5 +1,5 @@
 /**
- * context-keeper — keeps large tool output out of the agent's context window.
+ * ctx-spill — keeps large tool output out of the agent's context window.
  *
  * How it works, in one paragraph: OpenCode calls a tool, the result arrives, and
  * the `execute.after` hook fires with a mutable result. If the text is over the
@@ -22,14 +22,14 @@ type TextPart = { type: "text"; text: string };
 type AnyPart = TextPart | { type: string; [k: string]: unknown };
 
 export default Plugin.define({
-  id: "context-keeper",
+  id: "ctx-spill",
 
   async setup(ctx) {
     const cfg = resolve((ctx.options ?? {}) as Options);
     if (!cfg.enabled) return;
 
     const store = new Store(cfg.directory, ctx.location.directory, cfg.chunkSize);
-    const log = cfg.debug ? (...a: unknown[]) => console.error("[context-keeper]", ...a) : () => {};
+    const log = cfg.debug ? (...a: unknown[]) => console.error("[ctx-spill]", ...a) : () => {};
 
     // ---------------------------------------------------------------- hook
     // Shrink completed tool results before they reach the model.
@@ -94,7 +94,7 @@ export default Plugin.define({
       editor.add({
         name: "search",
         description:
-          "Search the full text of large tool outputs that context-keeper kept out of the context window. " +
+          "Search the full text of large tool outputs that ctx-spill kept out of the context window. " +
           "Use this instead of re-running an expensive command or re-reading a big file. " +
           "Pass `source` to search inside one indexed result.",
         input: {
@@ -142,13 +142,13 @@ export default Plugin.define({
 
       editor.add({
         name: "stats",
-        description: "Show how much tool output context-keeper has kept out of the context window.",
+        description: "Show how much tool output ctx-spill has kept out of the context window.",
         input: { type: "object", properties: {}, additionalProperties: false },
         options: { namespace: "ctx", codemode: true },
         execute: async () => {
           const s = store.stats();
           if (!s.sources) {
-            return { content: `context-keeper: nothing indexed yet.\nIndex: ${store.directory}` };
+            return { content: `ctx-spill: nothing indexed yet.\nIndex: ${store.directory}` };
           }
           const rows = store
             .sources()
@@ -157,7 +157,7 @@ export default Plugin.define({
             .join("\n");
           return {
             content:
-              `context-keeper\n` +
+              `ctx-spill\n` +
               `  sources   ${s.sources}\n` +
               `  bytes     ${human(s.bytes)} kept out of context\n` +
               `  chunks    ${s.chunks}\n` +

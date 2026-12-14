@@ -1,5 +1,5 @@
 /**
- * Configuration for context-keeper.
+ * Configuration for ctx-spill.
  *
  * Everything is optional. The defaults are tuned for OpenCode's own behaviour:
  * the host already caps tool output at 16,384 B, so anything under that is
@@ -34,7 +34,7 @@ export interface Options {
   tools?: Record<string, Partial<ToolPolicy>>;
   /** Tool names never touched. */
   ignore?: string[];
-  /** Directory for the index. Defaults to ~/.context-keeper */
+  /** Directory for the index. Defaults to ~/.ctx-spill */
   directory?: string;
   /** Max bytes per indexed chunk. */
   chunkSize?: number;
@@ -114,9 +114,9 @@ export function resolve(options: Options = {}): Resolved {
     "ctx_search",
     "ctx_stats",
     "ctx_purge",
-    "context_keeper_search",
-    "context_keeper_stats",
-    "context_keeper_purge",
+    "ctx_spill_search",
+    "ctx_spill_stats",
+    "ctx_spill_purge",
     ...(options.ignore ?? []),
   ]);
 
@@ -132,7 +132,7 @@ export function resolve(options: Options = {}): Resolved {
     enabled: options.enabled !== false,
     directory:
       options.directory ??
-      `${process.env.HOME ?? process.env.USERPROFILE ?? "."}/.context-keeper`,
+      `${process.env.HOME ?? process.env.USERPROFILE ?? "."}/.ctx-spill`,
     chunkSize: options.chunkSize ?? 4096,
     searchLimit: options.searchLimit ?? 5,
     debug: options.debug === true,

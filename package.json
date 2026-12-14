@@ -1,8 +1,8 @@
 {
-  "name": "context-keeper",
+  "name": "ctx-spill",
   "version": "0.1.0",
   "type": "module",
-  "description": "Keeps large tool output out of the agent's context window. Indexes it locally, returns a searchable pointer.",
+  "description": "Keeps large tool output out of the agent's context window. Follows the host's spill file, indexes the full output locally, returns a searchable pointer.",
   "license": "MIT",
   "exports": {
     ".": "./src/index.ts"

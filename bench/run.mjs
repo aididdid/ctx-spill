@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Bench: how much does context-keeper actually keep out?
+ * Bench: how much does ctx-spill actually keep out?
  *
  * Runs realistic tool outputs through the same shrink path the hook uses, and
  * prints raw vs kept per case. No network, no fixtures to download.
@@ -69,7 +69,7 @@ const CASES = [
 // --------------------------------------------------------------------- run
 const cfg = resolve();
 
-console.log("context-keeper bench");
+console.log("ctx-spill bench");
 console.log("────────────────────────────────────────────────────────────────────────────");
 console.log(
   "case".padEnd(30) + "tool".padEnd(10) + "raw".padStart(10) + "kept".padStart(10) + "saved".padStart(9),

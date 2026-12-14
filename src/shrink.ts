@@ -84,7 +84,7 @@ export function shrink(text: string, policy: ToolPolicy, pointer: string): Shrin
   const omittedLines = Math.max(0, lines.length - head.split("\n").length - tail.split("\n").length);
 
   const notice =
-    `\n\n… [context-keeper] ${omittedLines.toLocaleString()} line(s) / ${human(omittedBytes)} omitted ` +
+    `\n\n… [ctx-spill] ${omittedLines.toLocaleString()} line(s) / ${human(omittedBytes)} omitted ` +
     `from ${human(total)} (${lines.length.toLocaleString()} lines).\n` +
     `${rescued}` +
     `Full output is indexed as ${pointer} — retrieve only what you need:\n` +
