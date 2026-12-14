@@ -71,7 +71,7 @@ All of it is configurable per tool.
 Local, for one project:
 
 ```bash
-git clone <this repo> ~/ctx-spill
+git clone https://github.com/aididdid/ctx-spill.git ~/ctx-spill
 ```
 
 Then in the project's `opencode.json`:
